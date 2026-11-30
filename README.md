@@ -28,7 +28,7 @@ A change in stiffness shows up as a change in natural frequency, which is the ba
 
 ![Alarm chart, mode 13](figures/fig1_control_chart_mode13.png)
 
-**Alarm charts** (226 pre-retrofit days with data):
+**Alarm charts** (226 pre-retrofit days, 174 of them with data):
 
 | Mode | Alarm band, raw (Hz) | Alarm band, compensated (Hz) | False-alarm days before, raw → compensated | First alarm after works began, raw → compensated | Post-retrofit days flagged, raw → compensated |
 |---|---|---|---|---|---|
@@ -50,7 +50,7 @@ A change in stiffness shows up as a change in natural frequency, which is the ba
 | 9 | 4.109 | −0.75% | −0.75 to −0.74% | −0.77% |
 | 13 | 6.327 | **+1.56%** | +1.51 to +1.61% | +1.43% |
 
-**Why adjust, if the naive numbers look similar?** Over the full periods, the average temperatures before and after the retrofit happened to be close (8.1 and 9.1 °C), so the naive comparison is only slightly off. It goes wrong as soon as the comparison windows fall in different seasons. Comparing the winter before (Dec–Feb, 5.8 °C) with the six weeks after the works (12.9 °C), the naive estimate for mode 13 drops to +1.10%, while the adjusted estimate stays at +1.64%. Across three different comparison windows, the adjusted mode 13 effect stays within +1.56 to +1.68%; the naive one ranges from +1.10 to +1.65% (`results/window_sensitivity.csv`).
+**Why adjust, if the naive numbers look similar?** Over the full periods, the average temperatures before and after the retrofit happened to be close (8.1 and 9.1 °C), so the naive comparison is only slightly off. It goes wrong as soon as the comparison windows fall in different seasons. Comparing the winter before (Dec–Feb, 5.9 °C) with the six weeks after the works (12.6 °C), the naive estimate for mode 13 drops to +1.10%, while the adjusted estimate stays at +1.64%. Across three different comparison windows, the adjusted mode 13 effect stays within +1.56 to +1.68%; the naive one ranges from +1.10 to +1.65% (`results/window_sensitivity.csv`).
 
 ## What the results mean
 
@@ -103,7 +103,7 @@ What this cannot tell: the gauges sit on the members, not at the welds, and only
 
 ## Limitations (found, not hidden)
 
-- **Freezing is only partly captured.** A single knot cannot follow the cold spell of January 2019, when the bridge stayed stiff for several days as the temperature rose again (possibly because frozen components lag behind the steel temperature). The remaining spike causes most of the 3–4 false-alarm days on the compensated chart. A model with memory (for example, a lagged or hysteretic freezing term) is the natural next step.
+- **Freezing is only partly captured.** A single knot cannot follow the cold spell of January 2019, when the bridge stayed stiff for several days as the temperature rose again (possibly because frozen components lag behind the steel temperature). The remaining spike causes 13 of the 14 false-alarm days across the five compensated charts (the other is 14 May 2019, the day before the works began). A model with memory (for example, a lagged or hysteretic freezing term) is the natural next step.
 - **Summer temperatures during the works (up to 38 °C) exceed the pre-retrofit range (up to 26 °C),** so residuals during the works partly rely on extrapolation. The retrofit effect is measured on the after period (0.6–22.7 °C), which is inside the training range.
 - **The confidence intervals cover measurement noise, not model error.** For the noisier modes 3 and 5, the adjusted estimate moves by up to 0.18 percentage points between comparison windows, more than the bootstrap interval suggests.
 - **One temperature sensor and five modes.** Other environmental channels (humidity, solar radiation, wind) and the other nine modes were not used.
