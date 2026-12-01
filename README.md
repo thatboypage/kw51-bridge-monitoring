@@ -64,7 +64,7 @@ The frequency changes have a clear pattern across all five global vertical modes
 
 - **Geometry and sections** are taken from the published description (arXiv:2408.03002): 115 m long, box arch 0.86 × 1.30 m (t = 45 mm), box diagonals 0.345 × 0.35 m (t = 16 mm), T-girder 1.235 m deep, steel E = 210 GPa.
 - **Not published openly, so tuned or assumed:** the arch rise, the diagonal layout, the girder's effective bending stiffness (deck plate included), the mass per metre (kept within 6–10 t/m per side, from the section sizes), and the diagonals' effective axial stiffness, which stands for how stiff their connections are.
-- **Mode identification:** the dataset includes measured mode shapes at three deck sections (after the works only). Each measured vertical mode is paired with the model mode that matches its shape (MAC 0.96–1.00).
+- **Mode identification:** the dataset includes measured mode shapes at three deck sections (after the works only). Each measured vertical mode is paired with the model mode that matches its shape (MAC 0.95–1.00).
 
 ![Model and mode shapes](figures/fig4_fe_model_modes.png)
 
